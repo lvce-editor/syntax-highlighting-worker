@@ -1,0 +1,12 @@
+{
+  "id": "test.textmate-plist",
+  "name": "TextMate Plist",
+  "description": "A language which is highlighted by a plist TextMate grammar",
+  "languages": [
+    {
+      "id": "tmplist",
+      "extensions": [".tmplist"],
+      "tokenize": "syntaxes/tmplist.tmLanguage"
+    }
+  ]
+}

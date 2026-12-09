@@ -1,0 +1,8 @@
+{
+  "name": "TM Inner",
+  "scopeName": "source.tminner",
+  "patterns": [
+    { "name": "keyword.control.tminner", "match": "\\b(if|else)\\b" },
+    { "name": "constant.numeric.tminner", "match": "\\b\\d+\\b" }
+  ]
+}

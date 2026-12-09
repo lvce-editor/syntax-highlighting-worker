@@ -1,0 +1,15 @@
+{
+  "name": "e2e",
+  "version": "0.0.0-dev",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "e2e": "test-with-playwright --only-extension=. --test-path=.",
+    "e2e:headless": "test-with-playwright --only-extension=. --test-path=. --headless",
+    "type-check": "tsc"
+  },
+  "devDependencies": {
+    "@lvce-editor/test-with-playwright": "^22.50.0"
+  }
+}

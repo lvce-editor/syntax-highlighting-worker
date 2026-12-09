@@ -1,0 +1,12 @@
+{
+  "id": "test.textmate-invalid",
+  "name": "TextMate Invalid",
+  "description": "A language whose TextMate grammar has no scope name",
+  "languages": [
+    {
+      "id": "tminvalid",
+      "extensions": [".tminvalid"],
+      "tokenize": "syntaxes/tminvalid.tmLanguage.json"
+    }
+  ]
+}

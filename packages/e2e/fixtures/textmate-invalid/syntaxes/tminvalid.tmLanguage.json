@@ -1,0 +1,4 @@
+{
+  "name": "TM Invalid",
+  "patterns": [{ "name": "keyword.control.tminvalid", "match": "\\bif\\b" }]
+}
