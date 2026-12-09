@@ -1,11 +1,17 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": [
-    "src/syntaxHighlightingWorkerMain.ts",
-    "scripts/build.js",
-    "scripts/computeNodeModulesCacheKey.js",
-    "test/**/*.test.ts"
-  ],
-  "project": ["*.js", "scripts/*.js", "src/**/*.ts", "test/**/*.ts"],
-  "ignore": ["src/parts/TokenizePlainText/TokenizePlainText.ts"]
+  "workspaces": {
+    ".": {
+      "entry": ["src/syntaxHighlightingWorkerMain.ts", "scripts/build.js", "scripts/computeNodeModulesCacheKey.js", "test/**/*.test.ts"],
+      "project": ["*.js", "scripts/*.js", "src/**/*.ts", "test/**/*.ts"],
+      "ignore": ["src/parts/TokenizePlainText/TokenizePlainText.ts"]
+    },
+    "packages/e2e": {
+      "entry": ["src/**/*.ts", "e2e.config.js"],
+      "project": ["src/**/*.ts", "*.js"]
+    },
+    "packages/server": {
+      "project": ["*.js"]
+    }
+  }
 }

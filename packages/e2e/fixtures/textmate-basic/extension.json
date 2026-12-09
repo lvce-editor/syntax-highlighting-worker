@@ -1,0 +1,12 @@
+{
+  "id": "test.textmate-basic",
+  "name": "TextMate Basic",
+  "description": "A language which is highlighted by a TextMate grammar",
+  "languages": [
+    {
+      "id": "tmbasic",
+      "extensions": [".tmbasic"],
+      "tokenize": "syntaxes/tmbasic.tmLanguage.json"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@lvce-editor/syntax-highlighting-worker-server",
+  "version": "0.0.0-dev",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node ../../node_modules/@lvce-editor/server/bin/server.js --test-path=../e2e --link=../../dist"
+  },
+  "dependencies": {
+    "@lvce-editor/server": "^0.129.8"
+  }
+}

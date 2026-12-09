@@ -1,0 +1,14 @@
+{
+  "name": "TM Outer",
+  "scopeName": "text.tmouter",
+  "patterns": [
+    { "name": "markup.heading.tmouter", "match": "^#.*$" },
+    {
+      "name": "meta.embedded.block.tmouter",
+      "begin": "^```$",
+      "end": "^```$",
+      "captures": { "0": { "name": "punctuation.definition.tag.tmouter" } },
+      "patterns": [{ "include": "source.tminner" }]
+    }
+  ]
+}

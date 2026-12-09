@@ -1,0 +1,12 @@
+{
+  "id": "test.textmate-missing",
+  "name": "TextMate Missing",
+  "description": "A language whose TextMate grammar file does not exist",
+  "languages": [
+    {
+      "id": "tmmissing",
+      "extensions": [".tmmissing"],
+      "tokenize": "syntaxes/does-not-exist.tmLanguage.json"
+    }
+  ]
+}

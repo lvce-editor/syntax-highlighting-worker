@@ -1,5 +1,6 @@
 import { nodeResolve } from '@rollup/plugin-node-resolve'
 import { babel } from '@rollup/plugin-babel'
+import commonjs from '@rollup/plugin-commonjs'
 import pluginTypeScript from '@babel/preset-typescript'
 
 /**
@@ -28,6 +29,8 @@ const options = {
       presets: [pluginTypeScript],
     }),
     nodeResolve(),
+    // vscode-textmate/wasm is published as a UMD module
+    commonjs(),
   ],
 }
 

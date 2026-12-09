@@ -1,0 +1,34 @@
+{
+  "name": "Test",
+  "scopeName": "source.unit-test",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "name": "keyword.control.unit-test", "match": "\\b(if|else|return)\\b" },
+    { "name": "storage.type.unit-test", "match": "\\b(let|const)\\b" },
+    { "name": "constant.numeric.unit-test", "match": "\\b\\d+\\b" },
+    { "name": "constant.language.unit-test", "match": "\\b(true|false)\\b" },
+    { "name": "keyword.operator.unit-test", "match": "[=+]" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.unit-test",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": { "0": { "name": "punctuation.definition.comment.unit-test" } }
+        },
+        { "name": "comment.line.unit-test", "match": "//.*$" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.unit-test",
+      "begin": "\"",
+      "end": "\"",
+      "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.unit-test" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.string.end.unit-test" } },
+      "patterns": [{ "name": "constant.character.escape.unit-test", "match": "\\\\." }]
+    }
+  }
+}

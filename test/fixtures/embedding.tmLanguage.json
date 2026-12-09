@@ -1,0 +1,14 @@
+{
+  "scopeName": "source.embedding-unit-test",
+  "patterns": [
+    {
+      "name": "meta.embedded.block.embedding-unit-test",
+      "begin": "^```$",
+      "end": "^```$",
+      "beginCaptures": { "0": { "name": "punctuation.definition.tag.embedding-unit-test" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.tag.embedding-unit-test" } },
+      "patterns": [{ "include": "source.unit-test" }]
+    },
+    { "name": "markup.heading.embedding-unit-test", "match": "^#.*$" }
+  ]
+}

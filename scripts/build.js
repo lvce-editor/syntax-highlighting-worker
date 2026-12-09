@@ -55,6 +55,9 @@ await mkdir(dist, { recursive: true })
 
 await execa(`npx`, ['rollup', '-c'])
 
+// The worker loads the TextMate WebAssembly module from next to its bundle.
+await cp(join(root, 'node_modules', 'vscode-textmate', 'release', 'wasm', 'vscode-textmate.wasm'), join(dist, 'dist', 'vscode-textmate.wasm'))
+
 const version = await getVersion()
 
 const packageJson = await readJson(join(root, 'package.json'))
@@ -63,6 +66,7 @@ delete packageJson.scripts
 delete packageJson.devDependencies
 delete packageJson.prettier
 delete packageJson.jest
+delete packageJson.workspaces
 packageJson.version = version
 packageJson.main = 'dist/syntaxHighlightingWorkerMain.js'
 

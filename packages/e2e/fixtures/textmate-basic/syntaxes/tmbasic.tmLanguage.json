@@ -1,0 +1,72 @@
+{
+  "name": "TM Basic",
+  "scopeName": "source.tmbasic",
+  "patterns": [{ "include": "#statements" }],
+  "repository": {
+    "statements": {
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#function" },
+        { "name": "keyword.control.import.tmbasic", "match": "\\b(import|from)\\b" },
+        { "name": "keyword.control.tmbasic", "match": "\\b(if|else|while|return)\\b" },
+        { "name": "storage.type.tmbasic", "match": "\\b(let|const|fn)\\b" },
+        { "name": "constant.language.tmbasic", "match": "\\b(true|false|null)\\b" },
+        { "name": "constant.numeric.tmbasic", "match": "\\b\\d+(\\.\\d+)?\\b" },
+        { "name": "variable.language.this.tmbasic", "match": "\\bthis\\b" },
+        { "name": "entity.name.type.class.tmbasic", "match": "\\b[A-Z][A-Za-z0-9]*\\b" },
+        { "name": "keyword.operator.tmbasic", "match": "==|=|\\+|-|\\*|/(?![/*])" },
+        { "name": "invalid.illegal.tmbasic", "match": "@@" },
+        { "name": "punctuation.terminator.tmbasic", "match": ";" }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.tmbasic",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": { "0": { "name": "punctuation.definition.comment.tmbasic" } }
+        },
+        {
+          "name": "comment.line.double-slash.tmbasic",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.tmbasic",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.tmbasic" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.tmbasic" } },
+          "patterns": [{ "name": "constant.character.escape.tmbasic", "match": "\\\\." }]
+        },
+        {
+          "name": "string.template.tmbasic",
+          "begin": "`",
+          "end": "`",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.template.begin.tmbasic" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.template.end.tmbasic" } },
+          "patterns": [
+            {
+              "name": "meta.template.expression.tmbasic",
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "beginCaptures": { "0": { "name": "punctuation.definition.template-expression.begin.tmbasic" } },
+              "endCaptures": { "0": { "name": "punctuation.definition.template-expression.end.tmbasic" } },
+              "contentName": "meta.embedded.line.tmbasic",
+              "patterns": [{ "include": "#statements" }]
+            }
+          ]
+        }
+      ]
+    },
+    "function": {
+      "match": "\\b([a-z_][A-Za-z0-9_]*)(?=\\()",
+      "captures": { "1": { "name": "entity.name.function.tmbasic" } }
+    }
+  }
+}

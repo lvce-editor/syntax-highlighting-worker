@@ -4,6 +4,9 @@
   "description": "",
   "main": "src/syntaxHighlightingWorkerMain.ts",
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "directories": {
     "test": "test"
   },
@@ -11,10 +14,11 @@
     "lint": "knip --no-config-hints",
     "test": "node --unhandled-rejections=warn --experimental-vm-modules ./node_modules/jest/bin/jest.js --detectOpenHandles --forceExit",
     "test:watch": "node --unhandled-rejections=warn --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch",
-    "type-check": "tsc",
+    "type-check": "tsc && tsc -p packages/e2e",
     "build:watch": "nodemon",
     "build": "node scripts/build.js",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "e2e": "cd packages/e2e && npm run e2e:headless"
   },
   "keywords": [],
   "author": "",
@@ -65,6 +69,14 @@
   },
   "jest": {
     "injectGlobals": false,
+    "roots": [
+      "<rootDir>/src",
+      "<rootDir>/test"
+    ],
+    "modulePathIgnorePatterns": [
+      "<rootDir>/dist/",
+      "<rootDir>/packages/"
+    ],
     "extensionsToTreatAsEsm": [
       ".ts"
     ],
@@ -94,6 +106,7 @@
     "@lvce-editor/assert": "^1.5.1",
     "@lvce-editor/rpc": "^6.4.0",
     "@rollup/plugin-babel": "^7.0.0",
+    "@rollup/plugin-commonjs": "^29.1.0",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@types/node": "^25.6.0",
     "execa": "^9.6.1",
@@ -103,7 +116,8 @@
     "prettier": "^3.8.3",
     "rollup": "^4.60.2",
     "ts-jest": "^29.4.9",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vscode-textmate": "^9.4.1"
   },
   "prettier": {
     "semi": false,

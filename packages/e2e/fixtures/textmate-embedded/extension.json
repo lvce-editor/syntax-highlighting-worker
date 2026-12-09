@@ -1,0 +1,17 @@
+{
+  "id": "test.textmate-embedded",
+  "name": "TextMate Embedded",
+  "description": "A language whose TextMate grammar embeds the grammar of another language",
+  "languages": [
+    {
+      "id": "tmouter",
+      "extensions": [".tmouter"],
+      "tokenize": "syntaxes/tmouter.tmLanguage.json"
+    },
+    {
+      "id": "tminner",
+      "extensions": [".tminner"],
+      "tokenize": "syntaxes/tminner.tmLanguage.json"
+    }
+  ]
+}
