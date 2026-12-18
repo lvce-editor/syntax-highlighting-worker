@@ -2,6 +2,9 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path, { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
+import { rollup } from 'rollup'
+import rollupOptions, { bundledModuleIds } from '../rollup.config.js'
+import { writeBundledDependenciesSbom } from './bundledDependencies.ts'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = path.join(__dirname, '..')
@@ -53,7 +56,13 @@ const getVersion = async () => {
 await rm(dist, { recursive: true, force: true })
 await mkdir(dist, { recursive: true })
 
-await execa(`npx`, ['rollup', '-c'])
+const bundle = await rollup(rollupOptions)
+try {
+  // @ts-ignore
+  await bundle.write(rollupOptions.output)
+} finally {
+  await bundle.close()
+}
 
 // The worker loads the TextMate WebAssembly module from next to its bundle.
 await cp(join(root, 'node_modules', 'vscode-textmate', 'release', 'wasm', 'vscode-textmate.wasm'), join(dist, 'dist', 'vscode-textmate.wasm'))
@@ -71,6 +80,12 @@ packageJson.version = version
 packageJson.main = 'dist/syntaxHighlightingWorkerMain.js'
 
 await writeJson(join(dist, 'package.json'), packageJson)
+await writeBundledDependenciesSbom({
+  moduleIds: [...bundledModuleIds],
+  name: packageJson.name,
+  version,
+  outFile: join(dist, 'dist', 'bundled-dependencies.cdx.json'),
+})
 
 await cp(join(root, 'README.md'), join(dist, 'README.md'))
 await cp(join(root, 'LICENSE'), join(dist, 'LICENSE'))
