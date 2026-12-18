@@ -13,6 +13,7 @@
   "scripts": {
     "lint": "knip --no-config-hints",
     "test": "node --unhandled-rejections=warn --experimental-vm-modules ./node_modules/jest/bin/jest.js --detectOpenHandles --forceExit",
+    "test:scripts": "node --test scripts/*.test.ts",
     "test:watch": "node --unhandled-rejections=warn --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch",
     "type-check": "tsc && tsc -p packages/e2e",
     "build:watch": "nodemon",

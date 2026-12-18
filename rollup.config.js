@@ -3,6 +3,27 @@ import { babel } from '@rollup/plugin-babel'
 import commonjs from '@rollup/plugin-commonjs'
 import pluginTypeScript from '@babel/preset-typescript'
 
+/** Ids of the modules whose code is rendered into the bundle, read by scripts/build.js to write the SBOM. */
+export const bundledModuleIds = new Set()
+
+/**
+ * @type {import('rollup').Plugin}
+ */
+const collectBundledModuleIds = {
+  name: 'collect-bundled-module-ids',
+  generateBundle(outputOptions, bundle) {
+    for (const item of Object.values(bundle)) {
+      if (item.type === 'chunk') {
+        for (const [moduleId, renderedModule] of Object.entries(item.modules)) {
+          if (renderedModule.renderedLength > 0) {
+            bundledModuleIds.add(moduleId)
+          }
+        }
+      }
+    }
+  },
+}
+
 /**
  * @type {import('rollup').RollupOptions}
  */
@@ -31,6 +52,7 @@ const options = {
     nodeResolve(),
     // vscode-textmate/wasm is published as a UMD module
     commonjs(),
+    collectBundledModuleIds,
   ],
 }
 
