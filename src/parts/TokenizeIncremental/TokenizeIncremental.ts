@@ -5,6 +5,10 @@ import * as TokenizerMap from '../TokenizerMap/TokenizerMap.ts'
 
 export const tokenizeIncremental = (id: any, languageId: string, oldLine: string, newLine: string, rowIndex: number, minLineY: number) => {
   const lineCache = TextDocument.getLineCache(id)
+  if (!lineCache) {
+    // An editor that is too small to show a line has not sent its text yet, so there are no rendered tokens to edit.
+    return undefined
+  }
   const tokenizer = TokenizerMap.get(languageId)
 
   const initialLineState = lineCache[rowIndex] || GetInitialLineState.getInitialLineState(tokenizer.initialLineState)
